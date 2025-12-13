@@ -27,22 +27,18 @@
     <div class="slides">
 
       <section data-background-image="img/bus.jpg" data-background-opacity=".2">
-      <h3>Topological Data Analysis of Urban Bus Networks</h3>
+      <h4>Topological Data Analysis of Urban Bus Networks</h4>
       <small>Persistent Homology on Multi-View Heatmaps for Operational Insights</small><br>
       <small><a href="fabstat.github.io" target="_blank">Fabiana Ferracina (Tohoku University)</a></small><br>
       <small>December 14th, 2025</small>
       </section>
 
       <section>
-        <section data-background-image="img/aimr.jpg" data-background-opacity=".2">
-          <h4>About this research:</h4>
-          <ul>
-      <li class="fragment">G-RIPS Sendai internship in 2022: QBD process using Kanto area person-trip data. (<a href="https://arxiv.org/pdf/2407.05572" target="_blank">Nakamura et al.</a>)</li>
-      <li class="fragment">Statistics Ph.D. from WSU, now Assistant Professor at Tohoku University.</li>
-          <li class="fragment">New team: Ayane Nakamura (Keio University), Hiroyasu Ando (Tohoku University), Bala Krishnamoorthy (WSU), myself.</li>
-          <li class="fragment">Large GPS dataset, many interesting questions.</li>
-      </ul>
-          </section>
+        <section>
+          <h4>Operational Question</h4>
+          <p>Several routes have been suffering delays due to temporal bunching. We would like to implement bunching 
+            mitigation efficiently by adding holding times at control points.</p>
+        </section>
       <section>
       <h4>Motivation and OR Context</h4>
       <ul>
@@ -55,11 +51,11 @@
       </section>
 
       <section>
-      <section data-transition="fade-out" data-background-image="img/kanto_watercolor.png" data-background-opacity=".2">
-      <h3>Data and Study Setting</h3>
+      <section data-background-image="img/kanto_watercolor.png" data-background-opacity=".2">
+      <h4>Data and Study Setting</h4>
       </section>
-      <section data-transition="none" data-background-image="img/kanto_watercolor.png" data-background-opacity=".2">
-      <h3>Data: Large-Scale Bus GPS Operations</h3>
+      <section data-background-image="img/kanto_watercolor.png" data-background-opacity=".2">
+      <h4>Data: Large-Scale Bus GPS Operations</h4>
       <ul>
         <li class="fragment">Operator: Kanto Railway (regional bus company in Japan).</li>
       <li class="fragment">Period: 247 days (Jan–Sep 2020), including pre-pandemic and pandemic adjustments.</li>
@@ -68,15 +64,15 @@
       </ul>
       </section>
       <section>
-      <h3>Example Route-Day</h3>
+      <h4>Example Route-Day</h4>
       <img src="img/route_map_2090_20200305.png" alt="Map of Route 2090" style="width:70%">
       <small>
-        GPS trajectory color-coded by speed. Red segments: high-speed highway operation; blue: deceleration near stops or congestion.
+        GPS trajectory color-coded by speed. Pink-to-yellow segments: high-speed highway operation; pink-to-blue: deceleration near stops or congestion.
         This spatial alternation is what will later generate complex topological patterns.
       </small>
       </section>
-      <section data-transition="none" data-background-image="img/bg-heat.png" data-background-opacity=".2">
-      <h3>GPS \(\rightarrow\) Multi-View Heatmaps</h3>
+      <section data-background-image="img/bg-heat.png" data-background-opacity=".4">
+      <h4>GPS \(\rightarrow\) Multi-View Heatmaps</h4>
         <img src="img/heatmaps.png" alt="Four Heatmap Formulas" style="width:60%">
         <small>
           Spatial density: where vehicles spend time. Speed distribution: where they slow down vs. cruise. 
@@ -85,17 +81,7 @@
         </small>
         </section>
         <section>
-          <h3>Why a Composite Flow Metric?</h3>
-          <ul>
-            <li class="fragment">Raw speed persistence generates many short-lived loops (mean ≈ 215.5 H<sub>1</sub> features).</li>
-      <li class="fragment">These loops largely reflect transient speed fluctuations rather than stable operational patterns.</li>
-      <li class="fragment">Multiplying normalized speed by directional consistency suppresses noisy regions.</li>
-      <li class="fragment">Only locations with both high speed and coherent direction produce strong traffic flow quality signals.</li>
-      <li class="fragment">Downstream clustering therefore uses flow H<sub>1</sub> rather than speed H<sub>1</sub> as the primary topological feature.</li>
-          </ul>
-        </section>
-        <section>
-          <h3>Computational Pipeline</h3>
+          <h4>Computational Pipeline</h4>
           <img src="img/phase1_4panel_animated_2090_20200305.gif" alt="Animated Pipeline" style="width:100%">
           <small>
             Pipeline: GPS trajectories &rarr; heatmap on grid &rarr; cubical complex filtration &rarr; persistence diagram
@@ -105,8 +91,8 @@
       </section>
 
       <section>
-      <section data-transition="none">
-      <h3>Intuition: What Does Persistent Homology Measure?</h3>
+      <section>
+      <h4>Intuition: What Does Persistent Homology Measure?</h4>
       <ul>
         <li class="fragment">Think of a heatmap as a landscape: low values are valleys, high values are hills.</li>
         <li class="fragment">We gradually “flood” this landscape and track how connected regions and loops appear/disappear.</li>
@@ -114,14 +100,27 @@
         <li class="fragment">H<sub>1</sub>: number of loops/cycles &rightarrow; rings of high/low flow, indicative of skip-stop or complex patterns.</li>
       </ul>
     </section>
-    <section data-transition="none">
-      <h3>Persistent Homology</h3>
+    <section>
+      <h4>Persistent Homology</h4>
       <img src="img/tda_flooding.gif" alt="TDA Flooding" style="width:100%">
     </section>
+    <section data-transition="fade-in fade-out">
+      <h4>Persistent Homology and Diagrams</h4>
+      <small>For a single variate function, such as the signal below, we can track and encode the evolution of connected components (0-d homology) of its sublevel-sets:
+          <br> <img src="img/signalpd.gif" width="600px">
+          <br> <a href="https://towardsdatascience.com/persistent-homology-with-examples-1974d4b9c3d0">source</a></small>
+  </section>
+  <section data-transition="fade-in" data-background-image="img/topo.jpeg" data-background-opacity=".4">
+      <h4>Persistent Homology and Diagrams</h4>
+      <small>Note that we track the components for each $f^{-1}((-\infty, \alpha])$ where  $\alpha \in (-\infty, \infty)$. Below we see that components are born at local minima and die at local maxima:
+          <br> <img src="img/funfilter.png" width="600px">
+          <br><a href="https://geometrica.saclay.inria.fr/team/Fred.Chazal/Barcelona2016/slides/PersistenceForTDA.pdf">source</a></small>
+  </section>
+  </section>
    
-    
+    <section>
 <section>
-  <h3>Route-Level Feature Summary</h3>
+  <h4>Route-Level Feature Summary</h4>
   <ul>
     <li>Conventional: mean speed, speed standard deviation, congestion fraction.</li>
     <li>Topological: counts of H<sub>0</sub>, H<sub>1</sub> features in spatial and flow views.</li>
@@ -130,12 +129,14 @@
     <li class="fragment">Low correlation between speed and flow H<sub>1</sub> indicates that topology captures information beyond basic kinematics.</li>
   </ul>
 </section>
+
+
     </section>
 
     <section>
 
 	<section>
-	<h3>Unsupervised Route Clustering</h3>
+	<h4>Unsupervised Route Clustering</h4>
   <img src="img/fig4_route_clustering.png" alt="Route Clustering" style="width:90%">
           <small>
             k-means on standardized features (speed, congestion, spatial H<sub>1</sub>, flow H<sub>1</sub>) reveals seven
@@ -143,7 +144,7 @@
           </small>
 	</section>
   <section>
-    <h3>Two High-Speed Worlds: Express vs Highway</h3>
+    <h4>Two High-Speed Worlds: Express vs Highway</h4>
     <ul>
       <li>Cluster 3: “Highway” &mdash; high speed, low flow complexity, simple topology.</li>
       <li>Cluster 6: “Express” &mdash; similarly high speed, but extremely high flow complexity.</li>
@@ -152,45 +153,18 @@
       <li class="fragment">This operational gap is invisible to conventional averages but critical for planning.</li>
     </ul>
   </section>
+ 
   <section>
-    <h3>Length-Normalized and Decomposition Results</h3>
-    <ul>
-      <li class="fragment">Normalizing by GPS point density controls for route length and sampling frequency.</li>
-      <li class="fragment">Express routes maintain higher complexity per unit length; ratio increases from 16.8× to 18.4×.</li>
-      <li class="fragment">Decomposition of Q<sub>flow</sub> into speed and directional components clarifies mechanism.</li>
-      <li class="fragment">Within routes, flow H<sub>1</sub> correlates strongly with directional consistency H<sub>1</sub> (ρ ≈ 0.89).</li>
-      <li class="fragment">Correlation with speed-derived topology is weak (ρ ≈ 0.17), indicating directional heterogeneity in routing geometry drives complexity.</li>
-    </ul>
-    </section>
-  <section>
-    <h3>Express vs Highway</h3>
+    <h4>Express vs Highway</h4>
     <img src="img/express_highway_comparison.png" alt="Express versus Highway" style="width:90%">
             <small>
               Spatial geometry explains gap? <strong>No.</strong> (1.4-fold vs 18.4-fold)
             </small>
     </section>
     
-    <section>
-      <h3>Topology Mismatch: Two Distinct Regimes</h3>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
-        <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #f87171;">
-          <p style="color: #f87171; font-weight: 600; margin-bottom: 0.5rem;">Flow-Dominant</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>High Flow H₁</strong> complexity</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Low Spatial H₁</strong> (simple geometry)</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;">Example: Express skip-stop routes</p>
-          <p style="color: #38bdf8; font-weight: 600; font-size: 0.875rem;">d = 10.17 (massive effect)</p>
-        </div>
-        <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #60a5fa;">
-          <p style="color: #60a5fa; font-weight: 600; margin-bottom: 0.5rem;">Spatial-Dominant</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>High Spatial H₁</strong> (complex branching)</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Low Flow H₁</strong> complexity</p>
-          <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;">Example: Multi-branch uniform routes</p>
-          <p style="color: #38bdf8; font-weight: 600; font-size: 0.875rem;">d = 4.35 (large effect)</p>
-        </div>
-      </div>
-      </section>
-      <section data-transition="none" data-background-image="img/hawkes_process_artistic.gif" data-background-opacity=".2">
-        <h3>Temporal Bunching vs Flow Topology</h3>
+    
+      <section data-background-image="img/hawkes_process_artistic.gif" data-background-opacity=".15">
+        <h4>Temporal Bunching vs Flow Topology</h4>
         <ul>
           <li class="fragment">Hawkes process on arrival events at a reference location captures temporal self-excitation (bunching).</li>
           <li class="fragment">Highway routes: stronger temporal clustering (branch ratio, self-excitation parameter higher).</li>
@@ -206,7 +180,7 @@
 
     <section>
       <section>
-        <h3>How Does This Relate to OR Models?</h3>
+        <h4>How Does This Relate to OR Models?</h4>
         <ul>
           <li class="fragment">Classical OR: p-median, MIP network design, and timetable optimization assume objectives are known.</li>
           <li class="fragment">TDA plays a complementary role: it discovers latent structure in operations from raw data.</li>
@@ -215,7 +189,7 @@
         </ul>
       </section>
       <section>
-        <h3>Utility, Fairness, and Practical Use</h3>
+        <h4>Utility, Fairness, and Practical Use</h4>
         <ul>
           <li class="fragment">Utility: identify routes with complex flow topology that may be fragile or confusing to riders.</li>
           <li class="fragment">Fairness: combine topological indicators with demand to find “transit deserts” and overloaded corridors.</li>
@@ -223,8 +197,9 @@
           <li class="fragment">All built on data operators already collect, with scalable computation.</li>
         </ul>
       </section>
+      
       <section>
-        <h3>Limitations and Next Steps</h3>
+        <h4>Limitations and Next Steps</h4>
         <ul>
           <li class="fragment">Single operator and region; need cross-city and cross-mode validation.</li>
           <li class="fragment">Current analysis focuses on geometry and kinematics, not passenger demand.</li>
@@ -233,15 +208,76 @@
         </ul>
       </section>
       <section>
-    <h3>Take-Home Messages</h3>
-    <ul>
-      <li class="fragment">Multi-view heatmaps and cubical persistent homology reveal operational structures hidden from averages.</li>
-      <li class="fragment">Two high-speed route types differ 18.4× in flow complexity despite identical mean speeds.</li>
-      <li class="fragment">Topological features are robust, interpretable, and orthogonal to temporal bunching.</li>
-      <li class="fragment">TDA offers OR practitioners a discovery layer to inform fairness-aware, route-type-specific policies.</li>
-    </ul>
-  </section>
+        <p><i>TDA offers OR practitioners a discovery layer to inform fairness-aware, route-type-specific policies.</i></p>
+        <h2>Thank you!</h2>
+        </section>
+      
       </section>
+
+      <section>
+        <section>
+          <h2>Extra Slides</h2>
+      </section>
+     
+      <section>
+        <h4>Why a Composite Flow Metric?</h4>
+        <ul>
+          <li class="fragment">Raw speed persistence generates many short-lived loops (mean ≈ 215.5 H<sub>1</sub> features).</li>
+      <li class="fragment">These loops largely reflect transient speed fluctuations rather than stable operational patterns.</li>
+      <li class="fragment">Multiplying normalized speed by directional consistency suppresses noisy regions.</li>
+      <li class="fragment">Only locations with both high speed and coherent direction produce strong traffic flow quality signals.</li>
+      <li class="fragment">Downstream clustering therefore uses flow H<sub>1</sub> rather than speed H<sub>1</sub> as the primary topological feature.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Length-Normalized and Decomposition Results</h4>
+        <ul>
+          <li class="fragment">Normalizing by GPS point density controls for route length and sampling frequency.</li>
+          <li class="fragment">Express routes maintain higher complexity per unit length; ratio increases from 16.8× to 18.4×.</li>
+          <li class="fragment">Decomposition of Q<sub>flow</sub> into speed and directional components clarifies mechanism.</li>
+          <li class="fragment">Within routes, flow H<sub>1</sub> correlates strongly with directional consistency H<sub>1</sub> (ρ ≈ 0.89).</li>
+          <li class="fragment">Correlation with speed-derived topology is weak (ρ ≈ 0.17), indicating directional heterogeneity in routing geometry drives complexity.</li>
+        </ul>
+        </section>
+        <section>
+          <h4>Topology Mismatch: Two Distinct Regimes</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+            <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #f87171;">
+              <p style="color: #f87171; font-weight: 600; margin-bottom: 0.5rem;">Flow-Dominant</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>High Flow H₁</strong> complexity</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Low Spatial H₁</strong> (simple geometry)</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;">Example: Express skip-stop routes</p>
+              <p style="color: #38bdf8; font-weight: 600; font-size: 0.875rem;">d = 10.17 (massive effect)</p>
+            </div>
+            <div style="background-color: #1e293b; padding: 1.5rem; border-left: 4px solid #60a5fa;">
+              <p style="color: #60a5fa; font-weight: 600; margin-bottom: 0.5rem;">Spatial-Dominant</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>High Spatial H₁</strong> (complex branching)</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;"><strong>Low Flow H₁</strong> complexity</p>
+              <p style="color: #cbd5e1; font-size: 0.875rem; margin-bottom: 0.75rem;">Example: Multi-branch uniform routes</p>
+              <p style="color: #38bdf8; font-weight: 600; font-size: 0.875rem;">d = 4.35 (large effect)</p>
+            </div>
+          </div>
+          </section>
+      <section>
+        <h4>Take-Home Messages</h4>
+        <ul>
+          <li class="fragment">Multi-view heatmaps and cubical persistent homology reveal operational structures hidden from averages.</li>
+          <li class="fragment">Two high-speed route types differ 18.4× in flow complexity despite identical mean speeds.</li>
+          <li class="fragment">Topological features are robust, interpretable, and orthogonal to temporal bunching.</li>
+          <li class="fragment">TDA offers OR practitioners a discovery layer to inform fairness-aware, route-type-specific policies.</li>
+        </ul>
+      </section>
+      <section data-background-image="img/aimr.jpg" data-background-opacity=".2">
+        <h4>About this research:</h4>
+        <ul>
+    <li class="fragment">G-RIPS Sendai internship in 2022: QBD process using Kanto area person-trip data. (<a href="https://arxiv.org/pdf/2407.05572" target="_blank">Nakamura et al.</a>)</li>
+    <li class="fragment">Statistics Ph.D. from WSU, now Assistant Professor at Tohoku University.</li>
+        <li class="fragment">New team: Ayane Nakamura (Keio University), Hiroyasu Ando (Tohoku University), Bala Krishnamoorthy (WSU), myself.</li>
+        <li class="fragment">Large GPS dataset, many interesting questions.</li>
+    </ul>
+        </section>
+        
+    </section>
 
 	
       </div>
@@ -326,6 +362,7 @@
       // - https://github.com/hakimel/reveal.js#dependencies
       Reveal.initialize({
       autoPlayMedia: true,
+      slideNumber: 'c/t',
       math: {
       mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js',
       config: 'TeX-AMS_HTML-full'  // See http://docs.mathjax.org/en/latest/config-files.html
